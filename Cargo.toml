@@ -1,0 +1,36 @@
+[package]
+name = "velvetpng"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Perceptual near-lossless truecolor PNG optimizer engineered for portraits, smooth gradients, and fine microtextures."
+keywords = ["png", "image", "compression", "optimizer", "perceptual"]
+categories = ["multimedia::images", "compression", "command-line-utilities"]
+
+[features]
+default = ["cli"]
+parallel = ["dep:rayon"]
+cli = ["dep:clap", "parallel"]
+
+[dependencies]
+png = "0.18"
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+crc32fast = "1.5"
+thiserror = "2.0"
+clap = { version = "4.5", features = ["derive"], optional = true }
+rayon = { version = "1.10", optional = true }
+
+[[bin]]
+name = "velvetpng"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "cli_tests"
+required-features = ["cli"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

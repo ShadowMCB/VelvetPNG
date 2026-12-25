@@ -104,7 +104,7 @@ velvetpng *.png --preset balanced --strip --jobs 4
 velvetpng = { version = "0.1", default-features = false }
 
 # Or with parallel VisualMask (no CLI dependencies):
-# VelvetPNG = { version = "0.1", default-features = false, features = ["parallel"] }
+# velvetpng = { version = "0.1", default-features = false, features = ["parallel"] }
 ```
 
 Example for embedding inside a desktop image viewer with live progress updates:
